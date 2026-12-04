@@ -1,0 +1,15 @@
+{
+  "voices": ["az-AZ-BanuNeural", "az-AZ-BabekNeural"],
+  "rate": "-4%",
+  "segments": {
+    "s1": "Si Bi Si Sport Brodkast. Yayım heyətimizin iş qrafiki indi bir tətbiqdə.",
+    "s2": "Əvvəllər qrafik Vatsapa şəkil kimi gəlirdi. Hər kəs öz adını axtarır, saatı və yeri soruşurdu.",
+    "s3": "İndi admin həftəlik qrafiki bir dəfə yükləyir. Tətbiq hər işçiyə yalnız öz çəkilişlərini göstərir: həftəlik təqvimdə iş günləri qırmızı işarələnir, kartlarda isə bugün, sabah, neçə gün qaldığı yazılır.",
+    "s4": "Hər kartda yığışma və başlama saatı, çəkiliş yeri, hava proqnozu və ezamiyyət görünür.",
+    "s5": "Qrafik yenilənən kimi hamıya bildiriş gəlir. Yığışmaya bir saat qalmış isə tətbiq özü xatırladır.",
+    "s6": "Saat dəyişsə və ya çəkiliş ləğv olunsa, admin bunu tətbiqdə düzəldir. Bildiriş yalnız həmin çəkilişin heyətinə gedir.",
+    "s7": "Statistika bölməsində üç aylıq, altı aylıq və illik çəkiliş sayını və ezamiyyət günlərini görürsən.",
+    "s8": "Bütün komanda bölməsində isə kimin harada işlədiyi bir baxışda görünür.",
+    "s9": "Tətbiq Android və Ayfonda işləyir. Yükləmə linki qrupdadır."
+  }
+}

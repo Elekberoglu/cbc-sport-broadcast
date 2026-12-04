@@ -1,0 +1,24 @@
+# Tanıtım videosu üçün səsləndirmə (yalnız video-assets budağında işləyir, tətbiqə aid deyil)
+name: TTS (video)
+on:
+  push:
+    branches: [video-assets]
+permissions:
+  contents: write
+jobs:
+  tts:
+    if: ${{ !contains(github.event.head_commit.message, '[tts-done]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install edge-tts
+      - run: python video/tts.py
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add video/audio
+          git commit -m "[tts-done] səs faylları"
+          git push
