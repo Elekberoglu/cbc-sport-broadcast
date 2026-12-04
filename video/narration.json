@@ -1,8 +1,10 @@
 {
-  "voices": ["az-AZ-BanuNeural", "az-AZ-BabekNeural"],
-  "rate": "+7%",
+  "voices": [
+    "az-AZ-BabekNeural"
+  ],
+  "rate": "+0%",
   "segments": {
-    "s1": "Si Bi Si Sport Brodkast. Yayım heyətimizin iş qrafiki indi bir tətbiqdə.",
+    "s1": "Si Bi Si Sport Brodkast. Yayım heyətimizin iş qrafiki, indi bir tətbiqdə.",
     "s2": "Əvvəllər qrafik Vatsapa şəkil kimi gəlirdi. Hər kəs öz adını axtarır, saatı və yeri soruşurdu.",
     "s3": "İndi admin həftəlik qrafiki bir dəfə yükləyir. Tətbiq hər işçiyə yalnız öz çəkilişlərini göstərir: həftəlik təqvimdə iş günləri qırmızı işarələnir, kartlarda isə bugün, sabah, neçə gün qaldığı yazılır.",
     "s4": "Hər kartda yığışma və başlama saatı, çəkiliş yeri, hava proqnozu və ezamiyyət görünür.",
