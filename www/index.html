@@ -146,7 +146,7 @@
         <!-- FOOTER -->
         <footer class="pt-6 pb-2 text-center border-t border-gray-200">
             <p class="text-[11px] text-gray-500 font-medium">Bu tətbiq Hüseynov Tamerlan tərəfindən hazırlanmışdır</p>
-            <p class="text-[10px] text-gray-400 mt-0.5">CBC Sport Broadcast · v2.5.0</p>
+            <p class="text-[10px] text-gray-400 mt-0.5">CBC Sport Broadcast · v2.5.1</p>
         </footer>
     </main>
 
@@ -377,7 +377,7 @@
     </div>
 
     <!-- CALENDAR -->
-    <div id="dp-modal" class="modal fixed inset-0 bg-black/50 z-[65] hidden items-end sm:items-center justify-center">
+    <div id="dp-modal" class="modal fixed inset-0 bg-black/50 z-[96] hidden items-end sm:items-center justify-center">
         <div class="bg-white w-full max-w-sm rounded-t-3xl sm:rounded-3xl p-4 shadow-xl tp-sheet" role="dialog" aria-label="Tarix seçin">
             <div class="flex items-center justify-between mb-3">
                 <button type="button" id="dp-close" class="w-9 h-9 rounded-full bg-gray-100 text-gray-700 flex items-center justify-center" aria-label="Bağla"><i class="fa-solid fa-xmark text-base"></i></button>
@@ -399,7 +399,7 @@
     </div>
 
     <!-- WHEEL TIME PICKER -->
-    <div id="tp-modal" class="modal fixed inset-0 bg-black/50 z-[65] hidden items-end sm:items-center justify-center">
+    <div id="tp-modal" class="modal fixed inset-0 bg-black/50 z-[96] hidden items-end sm:items-center justify-center">
         <div class="bg-white w-full max-w-sm rounded-t-3xl sm:rounded-3xl p-4 shadow-xl tp-sheet" role="dialog" aria-labelledby="tp-title">
             <div class="flex items-center justify-between mb-3">
                 <button type="button" id="tp-close" class="w-9 h-9 rounded-full bg-gray-100 text-gray-700 flex items-center justify-center" aria-label="Bağla"><i class="fa-solid fa-xmark text-base"></i></button>
@@ -525,15 +525,15 @@
             </div>
             <p class="text-gray-500 leading-relaxed">Dəyişiklik saxlananda bütün işçilərdə yenilənir, bildiriş isə yalnız <strong>həmin çəkilişin heyətinə</strong> gedir.</p>
             <div id="adm-shoot-msg" class="hidden rounded-xl p-3 leading-relaxed"></div>
-            <form id="adm-edit" class="hidden space-y-2 border border-blue-100 bg-blue-50/50 rounded-xl p-3" novalidate>
+            <form id="adm-edit" class="hidden space-y-2 border border-blue-200 bg-gray-50 rounded-xl p-3" novalidate>
                 <p id="adm-edit-title" class="font-bold text-gray-800"></p>
                 <div class="grid grid-cols-2 gap-2">
-                    <label class="block"><span class="text-gray-600 font-medium">Tarix</span><input id="adm-e-date" type="date" class="w-full border border-gray-200 rounded-lg p-2 bg-white text-sm"></label>
-                    <label class="block"><span class="text-gray-600 font-medium">Yer</span><input id="adm-e-venue" type="text" class="w-full border border-gray-200 rounded-lg p-2 bg-white text-sm"></label>
-                    <label class="block"><span class="text-gray-600 font-medium">Yığışma</span><input id="adm-e-gather" type="time" class="w-full border border-gray-200 rounded-lg p-2 bg-white text-sm"></label>
-                    <label class="block"><span class="text-gray-600 font-medium">Başlama</span><input id="adm-e-start" type="time" class="w-full border border-gray-200 rounded-lg p-2 bg-white text-sm"></label>
+                    <div><span class="text-gray-700 font-medium block">Tarix</span><button type="button" id="adm-e-date" data-date="" class="w-full border border-gray-200 rounded-lg p-2 bg-white text-sm text-left tabular-nums"><i class="fa-regular fa-calendar mr-1 text-blue-600"></i><span id="adm-e-date-txt">—</span></button></div>
+                    <label class="block"><span class="text-gray-700 font-medium">Yer</span><input id="adm-e-venue" type="text" class="w-full border border-gray-200 rounded-lg p-2 bg-white text-sm"></label>
+                    <div><label for="adm-e-gather" class="text-gray-700 font-medium block">Yığışma</label><div class="relative"><input id="adm-e-gather" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="--:--" class="adm-time w-full border border-gray-200 rounded-lg p-2 pr-9 bg-white text-sm tabular-nums"><button type="button" data-adm-tp="adm-e-gather" data-title="Yığışma saatı" class="absolute right-1 top-1/2 -translate-y-1/2 w-8 h-8 text-blue-600" aria-label="Yığışma saatı seç"><i class="fa-regular fa-clock"></i></button></div></div>
+                    <div><label for="adm-e-start" class="text-gray-700 font-medium block">Başlama</label><div class="relative"><input id="adm-e-start" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="--:--" class="adm-time w-full border border-gray-200 rounded-lg p-2 pr-9 bg-white text-sm tabular-nums"><button type="button" data-adm-tp="adm-e-start" data-title="Başlama saatı" class="absolute right-1 top-1/2 -translate-y-1/2 w-8 h-8 text-blue-600" aria-label="Başlama saatı seç"><i class="fa-regular fa-clock"></i></button></div></div>
                 </div>
-                <label class="block"><span class="text-gray-600 font-medium">Çəkiliş (məs: Neftçi - Kəpəz)</span><input id="adm-e-match" type="text" class="w-full border border-gray-200 rounded-lg p-2 bg-white text-sm"></label>
+                <label class="block"><span class="text-gray-700 font-medium">Çəkiliş (məs: Neftçi - Kəpəz)</span><input id="adm-e-match" type="text" class="w-full border border-gray-200 rounded-lg p-2 bg-white text-sm"></label>
                 <div class="grid grid-cols-2 gap-2 font-semibold">
                     <button type="button" id="adm-e-cancel" class="py-2 rounded-lg bg-white border border-gray-200 text-gray-600">İmtina</button>
                     <button type="submit" class="py-2 rounded-lg bg-blue-600 text-white">Yadda saxla</button>

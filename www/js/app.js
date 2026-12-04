@@ -1266,11 +1266,15 @@
                 '</div></div>';
         }).join('');
     }
+    function setAdmDate(iso) {
+        $('adm-e-date').dataset.date = iso;
+        $('adm-e-date-txt').textContent = iso ? C.fmtDMY(iso) : '—';
+    }
     function admStartEdit(i) {
         const x = admRes.shoots[i];
         admEditIdx = i;
         $('adm-edit-title').textContent = shootLabel(x);
-        $('adm-e-date').value = x.date || '';
+        setAdmDate(x.date || '');
         $('adm-e-gather').value = x.gather || '';
         $('adm-e-start').value = x.start || '';
         $('adm-e-venue').value = x.venue || '';
@@ -1293,8 +1297,9 @@
         e.preventDefault();
         const x = admRes.shoots[admEditIdx];
         if (!x) return;
-        const nv = { date: $('adm-e-date').value, gather: $('adm-e-gather').value, start: $('adm-e-start').value, venue: $('adm-e-venue').value.trim(), match: $('adm-e-match').value.trim() };
+        const nv = { date: $('adm-e-date').dataset.date, gather: $('adm-e-gather').value, start: $('adm-e-start').value, venue: $('adm-e-venue').value.trim(), match: $('adm-e-match').value.trim() };
         if (!/^\d{4}-\d{2}-\d{2}$/.test(nv.date)) { admShootMsg('err', 'Tarixi seçin.'); return; }
+        if ((nv.gather && !C.timePicker.isValid(nv.gather)) || (nv.start && !C.timePicker.isValid(nv.start))) { admShootMsg('err', 'Saatı 24 saat formatında yazın (məs: 15:30).'); return; }
         const labels = { date: 'tarix', gather: 'yığışma', start: 'başlama', venue: 'yer', match: 'ad' };
         const show = (k, v) => k === 'date' ? C.fmtDate(v) : (v || '—');
         const parts = Object.keys(labels).filter(k => (x[k] || '') !== nv[k]).map(k => labels[k] + ' ' + show(k, x[k] || '') + ' → ' + show(k, nv[k]));
@@ -1618,6 +1623,16 @@
         $('adm-logout').onclick = adminLogout;
         $('adm-archive').onclick = adminArchiveAll;
         $('adm-edit').onsubmit = admSaveEdit;
+        $('adm-e-date').onclick = async () => { const v = await C.datePicker.open($('adm-e-date').dataset.date); if (v) setAdmDate(v); };
+        document.querySelectorAll('.adm-time').forEach(inp => {
+            inp.addEventListener('input', () => { inp.value = C.timePicker.mask(inp.value); });
+            inp.addEventListener('blur', () => { const v = inp.value.trim(); if (/^\d{2}$/.test(v) && +v < 24) inp.value = v + ':00'; });
+        });
+        document.querySelectorAll('[data-adm-tp]').forEach(btn => btn.addEventListener('click', async () => {
+            const inp = $(btn.dataset.admTp);
+            const v = await C.timePicker.open(btn.dataset.title, inp.value || (inp.id === 'adm-e-start' ? $('adm-e-gather').value : ''));
+            if (v) inp.value = v;
+        }));
         $('adm-e-cancel').onclick = () => { $('adm-edit').classList.add('hidden'); admEditIdx = -1; };
         $('adm-shoots').addEventListener('click', e => {
             const ed = e.target.closest('[data-sh-edit]'); if (ed) { admStartEdit(+ed.dataset.shEdit); return; }

@@ -1,5 +1,8 @@
 # Dəyişikliklər
 
+## 2.5.1 — 04.12.2026
+- Admin redaktə forması: saat 24 saat formatında (AM/PM yox) və tətbiqin öz saat təkəri ilə, tarix GG/AA/İİİİ və tətbiqin təqvimi ilə; qaranlıq rejimdə oxunaqlı.
+
 ## 2.5.0 — 04.12.2026 — Admin redaktəsi, hamıda təmizləmə, statistika dövrləri
 - **Admin: çəkilişi redaktə / ləğv etmək.** Admin paneli → qrafik → **Çəkilişlər**: bütün çəkilişlər heyətlə birlikdə; **Redaktə et** (tarix, yığışma, başlama, yer, ad), **Ləğv et / Bərpa et**. Dəyişiklik bütün işçilərdə avtomatik yenilənir, xatırlatmalar yeni saata keçir.
 - **Hədəfli bildiriş:** dəyişiklik bildirişi (məs. "🔄 28 noyabr, Neftçi – Kəpəz: başlama 19:00 → 20:00", "❌ … ləğv edildi") yalnız **həmin çəkilişin heyətinə** gedir. Bunun üçün cihaz tokeninə işçinin adı yazılır.
