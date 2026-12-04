@@ -93,3 +93,18 @@ test('config/github: yalnız admin oxuya/yaza bilər', async () => {
     await assertFails(setDoc(doc(worker(), 'config', 'github'), t));
     await assertFails(setDoc(doc(admin(), 'config', 'github'), Object.assign({}, t, { extra: 1 })));
 });
+test('admin redaktəsi (change) və arxiv (archived) icazəlidir, işçi üçün yox', async () => {
+    const ch = Object.assign(valid('adminUid'), { change: { text: '🔄 x: başlama 19:00 → 20:00', crew: ['Hüseynov T.'] } });
+    await assertSucceeds(setDoc(doc(admin(), 'schedules', ID), ch));
+    await assertSucceeds(setDoc(doc(admin(), 'schedules', ID), Object.assign(valid('adminUid'), { archived: true })));
+    await assertFails(setDoc(doc(admin(), 'schedules', ID), Object.assign(valid('adminUid'), { change: { text: 'x', crew: [], extra: 1 } })));
+    await assertFails(setDoc(doc(worker(), 'schedules', ID), Object.assign(valid('anonUid'), { archived: true })));
+});
+test('people: işçi öz il başlanğıcını bir dəfə yarada bilir, dəyişə bilmir', async () => {
+    const p = { name: 'Hüseynov Tamerlan', since: new Date(Date.now() - 86400000) };
+    await assertSucceeds(setDoc(doc(worker(), 'people', 'huseynov_tamerlan'), p));
+    await assertSucceeds(getDoc(doc(worker(), 'people', 'huseynov_tamerlan')));
+    await assertFails(setDoc(doc(worker(), 'people', 'huseynov_tamerlan'), { name: 'x', since: new Date(0) }));
+    await assertFails(setDoc(doc(worker(), 'people', 'gelecek'), { name: 'x', since: new Date(Date.now() + 864e5) }));
+    await assertFails(getDoc(doc(guest(), 'people', 'huseynov_tamerlan')));
+});

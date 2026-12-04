@@ -17,6 +17,15 @@
 - İşçinin tətbiqi qrafiki mövcud idxal məntiqi ilə tətbiq edir (versiya, tarixçə, operator əlavələri saxlanılır).
   Admin qrafiki silərsə, həmin qrafikdən gələn çəkilişlər işçilərdən də silinir.
 
+## Çəkilişi dəyişmək / ləğv etmək
+Admin paneli → **Paylaşılan qrafiklər** → qrafikin altında **Çəkilişlər** → çəkilişin yanında **Redaktə et** və ya **Ləğv et**.
+Saxlananda: hamıda yenilənir, bildiriş isə yalnız həmin çəkilişin heyətinə gedir (mətn: nə dəyişdi).
+Ləğv edilən çəkiliş işçilərdə **LƏĞV EDİLDİ** kimi görünür; **Bərpa et** ilə geri qaytarmaq olur.
+
+## Hamıda cədvəli təmizləmək
+Admin paneli → **Hamıda cədvəli təmizlə**: bütün qrafiklər arxivə keçir — işçilərin siyahısından silinir, statistikası qalır. Bildiriş göndərilmir.
+**Sil** düyməsi isə qrafiki tamamilə silir (statistikadan da) — yalnız səhv yüklənmiş qrafik üçün.
+
 ## 1. Firebase Console-da bir dəfəlik hazırlıq
 
 1. **Authentication → Sign-in method**: **Email/Password** aktiv olsun (Anonymous artıq aktivdir).

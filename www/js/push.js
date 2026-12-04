@@ -7,7 +7,7 @@
     'use strict';
     const C = g.CBC;
     const CHANNEL = 'schedule';
-    let opts = { team: () => 'sts', onOpen: () => {}, onForeground: () => {} };
+    let opts = { team: () => 'sts', name: () => '', onOpen: () => {}, onForeground: () => {} };
     let token = null, platform = null, savedFor = '';
     let nativeReady = false;
 
@@ -25,9 +25,10 @@
         if (!token || !C.cloud) return Promise.resolve();
         const st = C.cloud.status();
         if (st.state !== 'online' || !st.uid) return Promise.resolve();
-        const key = st.uid + '|' + token + '|' + opts.team();
+        const name = opts.name ? opts.name() : '';
+        const key = st.uid + '|' + token + '|' + opts.team() + '|' + name;
         if (!force && key === savedFor) return Promise.resolve();
-        return C.cloud.saveDevice(token, platform, opts.team())
+        return C.cloud.saveDevice(token, platform, opts.team(), name)
             .then(() => { savedFor = key; })
             .catch(e => console.warn('Push token:', e && (e.code || e.message)));
     }

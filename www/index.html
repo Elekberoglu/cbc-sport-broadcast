@@ -146,7 +146,7 @@
         <!-- FOOTER -->
         <footer class="pt-6 pb-2 text-center border-t border-gray-200">
             <p class="text-[11px] text-gray-500 font-medium">Bu tətbiq Hüseynov Tamerlan tərəfindən hazırlanmışdır</p>
-            <p class="text-[10px] text-gray-400 mt-0.5">CBC Sport Broadcast · v2.4.3</p>
+            <p class="text-[10px] text-gray-400 mt-0.5">CBC Sport Broadcast · v2.5.0</p>
         </footer>
     </main>
 
@@ -158,8 +158,12 @@
                 <button data-close="stats-modal" class="text-gray-400 w-8 h-8" aria-label="Bağla"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <div>
-                <label for="stats-month" class="text-xs text-gray-500 font-medium block mb-1">Ay seçin:</label>
-                <select id="stats-month" class="w-full border border-gray-200 rounded-xl p-2.5 text-sm font-semibold bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+                <div id="stats-range" class="grid grid-cols-3 gap-1 bg-gray-100 p-1 rounded-xl text-xs font-bold text-gray-600" role="group" aria-label="Statistika dövrü">
+                    <button type="button" data-range="3m" class="py-2 rounded-lg">3 ay</button>
+                    <button type="button" data-range="6m" class="py-2 rounded-lg">6 ay</button>
+                    <button type="button" data-range="1y" class="py-2 rounded-lg">İllik</button>
+                </div>
+                <p id="stats-window" class="text-[11px] text-gray-500 mt-1.5 leading-relaxed"></p>
             </div>
 
             <!-- Dairəvi qrafiklər -->
@@ -497,6 +501,7 @@
                     <h4 class="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Paylaşılan qrafiklər</h4>
                     <div id="adm-list" class="space-y-1.5"></div>
                 </div>
+                <button type="button" id="adm-archive" class="w-full border border-amber-200 bg-amber-50 text-amber-800 font-bold py-2.5 rounded-xl"><i class="fa-solid fa-broom mr-1"></i>Hamıda cədvəli təmizlə</button>
                 <div class="border border-gray-100 bg-gray-50 rounded-xl p-3 space-y-2">
                     <p class="font-semibold text-gray-700"><i class="fa-solid fa-bolt text-amber-500 mr-1"></i>Ani bildiriş</p>
                     <p id="adm-gh-status" class="text-gray-500 leading-relaxed">Yoxlanılır…</p>
@@ -508,6 +513,33 @@
                 </div>
                 <button type="button" id="adm-logout" class="w-full border border-red-200 bg-red-50 text-red-600 font-bold py-2.5 rounded-xl active:bg-red-100"><i class="fa-solid fa-right-from-bracket mr-1"></i>Admin hesabından çıx</button>
             </div>
+        </div>
+    </div>
+
+    <!-- ADMIN: QRAFİKİN ÇƏKİLİŞLƏRİ (redaktə / ləğv) -->
+    <div id="adm-shoots-modal" class="modal fixed inset-0 bg-black/50 z-[90] hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-5 space-y-3 shadow-xl text-xs max-h-[92vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b border-gray-100 pb-2">
+                <h3 id="adm-shoots-title" class="font-bold text-sm text-gray-900"><i class="fa-solid fa-list-check text-blue-600 mr-1"></i>Çəkilişlər</h3>
+                <button type="button" data-close="adm-shoots-modal" class="text-gray-400 w-8 h-8" aria-label="Bağla"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <p class="text-gray-500 leading-relaxed">Dəyişiklik saxlananda bütün işçilərdə yenilənir, bildiriş isə yalnız <strong>həmin çəkilişin heyətinə</strong> gedir.</p>
+            <div id="adm-shoot-msg" class="hidden rounded-xl p-3 leading-relaxed"></div>
+            <form id="adm-edit" class="hidden space-y-2 border border-blue-100 bg-blue-50/50 rounded-xl p-3" novalidate>
+                <p id="adm-edit-title" class="font-bold text-gray-800"></p>
+                <div class="grid grid-cols-2 gap-2">
+                    <label class="block"><span class="text-gray-600 font-medium">Tarix</span><input id="adm-e-date" type="date" class="w-full border border-gray-200 rounded-lg p-2 bg-white text-sm"></label>
+                    <label class="block"><span class="text-gray-600 font-medium">Yer</span><input id="adm-e-venue" type="text" class="w-full border border-gray-200 rounded-lg p-2 bg-white text-sm"></label>
+                    <label class="block"><span class="text-gray-600 font-medium">Yığışma</span><input id="adm-e-gather" type="time" class="w-full border border-gray-200 rounded-lg p-2 bg-white text-sm"></label>
+                    <label class="block"><span class="text-gray-600 font-medium">Başlama</span><input id="adm-e-start" type="time" class="w-full border border-gray-200 rounded-lg p-2 bg-white text-sm"></label>
+                </div>
+                <label class="block"><span class="text-gray-600 font-medium">Çəkiliş (məs: Neftçi - Kəpəz)</span><input id="adm-e-match" type="text" class="w-full border border-gray-200 rounded-lg p-2 bg-white text-sm"></label>
+                <div class="grid grid-cols-2 gap-2 font-semibold">
+                    <button type="button" id="adm-e-cancel" class="py-2 rounded-lg bg-white border border-gray-200 text-gray-600">İmtina</button>
+                    <button type="submit" class="py-2 rounded-lg bg-blue-600 text-white">Yadda saxla</button>
+                </div>
+            </form>
+            <div id="adm-shoots" class="space-y-1.5"></div>
         </div>
     </div>
 

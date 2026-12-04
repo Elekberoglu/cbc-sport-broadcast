@@ -120,11 +120,24 @@
 
 
     // ---------- Push: cihaz tokeni (yalnız öz sənədini yaza/silə bilər, oxumaq olmaz) ----------
-    function saveDevice(token, platform, team) {
+    function saveDevice(token, platform, team, name) {
         return db().then(({ fs, db: d }) => {
             if (!status.uid) throw new Error('no-user');
-            return fs.setDoc(fs.doc(d, 'devices', status.uid), { token, platform, team: team === 'operator' ? 'operator' : 'sts', updatedAt: fs.serverTimestamp() });
+            const v = { token, platform, team: team === 'operator' ? 'operator' : 'sts', updatedAt: fs.serverTimestamp() };
+            if (name) v.name = String(name).slice(0, 100); // dəyişiklik bildirişi yalnız həmin çəkilişin heyətinə getsin
+            return fs.setDoc(fs.doc(d, 'devices', status.uid), v);
         });
+    }
+    // ---------- İşçinin il başlanğıcı (statistika): people/{ad} — yenidən quraşdıranda da eyni qalır ----------
+    function getPerson(key) {
+        return db().then(({ fs, db: d }) => fs.getDoc(fs.doc(d, 'people', key))).then(x => {
+            if (!x || !x.exists()) return null;
+            const v = x.data() || {};
+            return { name: v.name, since: v.since && v.since.toMillis ? v.since.toMillis() : null };
+        });
+    }
+    function createPerson(key, name, sinceMs) {
+        return db().then(({ fs, db: d }) => fs.setDoc(fs.doc(d, 'people', key), { name: String(name).slice(0, 100), since: fs.Timestamp.fromMillis(Math.min(sinceMs, Date.now() - 1000)) }));
     }
     function deleteDevice() {
         return db().then(({ fs, db: d }) => status.uid ? fs.deleteDoc(fs.doc(d, 'devices', status.uid)) : null);
@@ -149,7 +162,7 @@
             onStatus: fn => { listeners.push(fn); fn(Object.assign({}, status)); },
             adminSignIn, adminSignOut,
             watchSchedules, publishSchedule, deleteSchedule,
-            saveDevice, deleteDevice, app,
+            saveDevice, deleteDevice, app, getPerson, createPerson,
             getGithubToken, setGithubToken
         }
     });

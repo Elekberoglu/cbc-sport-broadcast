@@ -25,7 +25,7 @@ service cloud.firestore {
 
     function validSchedule() {
       let d = request.resource.data;
-      return d.keys().hasOnly(['type', 'period', 'fileName', 'total', 'data', 'uploadedAt', 'uploadedBy'])
+      return d.keys().hasOnly(['type', 'period', 'fileName', 'total', 'data', 'uploadedAt', 'uploadedBy', 'change', 'archived'])
         && d.keys().hasAll(['type', 'period', 'fileName', 'total', 'data', 'uploadedAt', 'uploadedBy'])
         && d.type in ['main', 'operator']
         && d.period is list && d.period.size() == 2
@@ -34,7 +34,12 @@ service cloud.firestore {
         && d.total is int && d.total >= 1 && d.total <= 5000
         && d.data is string && d.data.size() <= 900000
         && d.uploadedAt == request.time
-        && d.uploadedBy == request.auth.uid;
+        && d.uploadedBy == request.auth.uid
+        && (!('archived' in d) || d.archived is bool)
+        && (!('change' in d) || (d.change is map
+            && d.change.keys().hasOnly(['text', 'crew'])
+            && d.change.text is string && d.change.text.size() <= 500
+            && d.change.crew is list && d.change.crew.size() <= 200));
     }
 
     match /schedules/{scheduleId} {
@@ -47,14 +52,25 @@ service cloud.firestore {
     // Tokenləri yalnız server (Cloud Function, Admin SDK) oxuyur.
     match /devices/{uid} {
       allow create, update: if signedIn() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['token', 'platform', 'team', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['token', 'platform', 'team', 'updatedAt', 'name'])
         && request.resource.data.keys().hasAll(['token', 'platform', 'team', 'updatedAt'])
         && request.resource.data.token is string
         && request.resource.data.token.size() > 20 && request.resource.data.token.size() < 4096
         && request.resource.data.platform in ['android', 'ios', 'web']
         && request.resource.data.team in ['sts', 'operator']
-        && request.resource.data.updatedAt == request.time;
+        && request.resource.data.updatedAt == request.time
+        && (!('name' in request.resource.data) || (request.resource.data.name is string && request.resource.data.name.size() <= 100));
       allow delete: if signedIn() && request.auth.uid == uid;
+    }
+
+    // İşçinin statistika ilinin başlanğıcı (ilk giriş tarixi). Bir dəfə yaradılır, dəyişdirilmir.
+    match /people/{key} {
+      allow get: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['name', 'since'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 100
+        && request.resource.data.since is timestamp && request.resource.data.since <= request.time;
+      allow update, delete: if isAdmin();
     }
 
     // Ani bildiriş üçün GitHub tokeni: yalnız admin oxuya və yaza bilər

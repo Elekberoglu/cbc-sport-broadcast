@@ -1,5 +1,14 @@
 # Dəyişikliklər
 
+## 2.5.0 — 04.12.2026 — Admin redaktəsi, hamıda təmizləmə, statistika dövrləri
+- **Admin: çəkilişi redaktə / ləğv etmək.** Admin paneli → qrafik → **Çəkilişlər**: bütün çəkilişlər heyətlə birlikdə; **Redaktə et** (tarix, yığışma, başlama, yer, ad), **Ləğv et / Bərpa et**. Dəyişiklik bütün işçilərdə avtomatik yenilənir, xatırlatmalar yeni saata keçir.
+- **Hədəfli bildiriş:** dəyişiklik bildirişi (məs. "🔄 28 noyabr, Neftçi – Kəpəz: başlama 19:00 → 20:00", "❌ … ləğv edildi") yalnız **həmin çəkilişin heyətinə** gedir. Bunun üçün cihaz tokeninə işçinin adı yazılır.
+- **Ləğv olunan çəkiliş:** kartda qırmızı **"LƏĞV EDİLDİ"**, başlıq üstündən xətlənir; xatırlatma, "Bugün/Sabah" banneri, təqvimdə qırmızı gün və statistika ondan çıxarılır.
+- **Admin: "Hamıda cədvəli təmizlə".** Qrafiklər arxivə keçir: bütün işçilərin siyahısından silinir, **statistikada qalır**; sonradan quraşdıran işçidə də statistika arxivdən hesablanır. Bildiriş göndərilmir.
+- İşçinin öz "Cədvəli təmizlə" düyməsi də artıq statistikanı silmir.
+- **Statistika: 3 ay / 6 ay / İllik.** Hər işçinin ili **ilk giriş tarixindən** başlayır və ildönümündə yenilənir (məs. 04.12.2026 → 04.12.2027). Tarix buludda (`people/{ad}`) saxlanılır — tətbiqi silib yenidən quraşdırsa da eyni qalır. 3/6 ay — son 3/6 ay (il başlanğıcından əvvələ keçmir).
+- Firestore qaydaları yeniləndi: `change`, `archived`, `devices.name`, `people`.
+
 ## 2.4.3 — 19.11.2026
 - **Düzəliş:** bütün APK-ların daxili versiya nömrəsi (versionCode) 1 idi — Honor kimi telefonlar yeniləməni "artıq quraşdırılıb" deyib quraşdırmırdı. İndi hər yığımın nömrəsi böyüyür, versionName = tətbiqin versiyası.
 - APK hər yığımda GitHub Releases-ə yüklənir: birbaşa link `releases/latest/download/CBC-Sport-Broadcast.apk`.

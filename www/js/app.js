@@ -148,6 +148,7 @@
     }
 
     // ---------- Cədvəlim ----------
+    const CANCEL_BADGE = '<span class="cancel-badge"><i class="fa-solid fa-ban mr-1"></i>LƏĞV EDİLDİ</span>';
     function cardHTML(item, opts) {
         const op = item.source === 'operator';
         if (op && !item.detailed) return opCardHTML(item, opts);
@@ -163,12 +164,12 @@
         const broadcastBadge = item.type === 'yazı'
             ? '<span class="bg-gray-500 text-white text-[9px] font-black uppercase px-1.5 py-0.5 rounded shadow-sm shrink-0">YAZI</span>'
             : '<span class="bg-red-500 text-white text-[9px] font-black uppercase px-1.5 py-0.5 rounded shadow-sm shrink-0">CANLI</span>';
-        const stateBadge = done
+        const stateBadge = item.cancelled ? CANCEL_BADGE : (done
             ? '<span class="text-[10px] font-bold text-gray-500 bg-gray-200 px-2 py-0.5 rounded-full"><i class="fa-solid fa-check mr-1"></i>Tamamlandı</span>'
-            : '';
+            : '');
 
         return '' +
-        '<div' + (op ? ' data-card="' + item.id + '"' : '') + ' class="' + (op ? 'card-tap cursor-pointer ' : '') + 'bg-white rounded-2xl p-4 border transition relative ' + (done ? 'opacity-60 bg-gray-50 border-gray-200' : (today ? 'card-today' : (opts.next ? 'border-blue-200 shadow-md ring-1 ring-blue-100' : 'border-gray-100 shadow-sm'))) + '">' +
+        '<div' + (op ? ' data-card="' + item.id + '"' : '') + ' class="' + (op ? 'card-tap cursor-pointer ' : '') + 'bg-white rounded-2xl p-4 border transition relative ' + (item.cancelled ? 'is-cancelled' : done ? 'opacity-60 bg-gray-50 border-gray-200' : (today ? 'card-today' : (opts.next ? 'border-blue-200 shadow-md ring-1 ring-blue-100' : 'border-gray-100 shadow-sm'))) + '">' +
             '<div class="flex justify-between items-start mb-2 gap-2">' +
                 '<div class="flex items-center flex-wrap gap-1.5 min-w-0">' +
                     '<span class="text-xs font-bold text-gray-500 whitespace-nowrap"><i class="fa-regular fa-calendar mr-1"></i>' + C.esc(C.fmtDate(item.date)) + ', ' + C.esc(C.weekday(item.date)) + '</span>' +
@@ -206,7 +207,7 @@
                     '<span class="text-base font-black text-gray-900">' + C.esc(item.start || '—') + '</span>' +
                 '</div>' +
             '</div>' +
-            (done ? '' : dayBannerHTML(item)) +
+            (done || item.cancelled ? '' : dayBannerHTML(item)) +
         '</div>';
     }
 
@@ -227,9 +228,9 @@
         const locBadge = !item.venue ? '' : (trip
             ? '<span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap"><i class="fa-solid fa-bus mr-1"></i>Ezamiyyət: ' + C.esc(C.detectCity(item.venue).name) + '</span>'
             : '<span class="bg-gray-100 text-gray-700 text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap"><i class="fa-solid fa-building mr-1"></i>Bakı</span>');
-        const stateBadge = done
+        const stateBadge = item.cancelled ? CANCEL_BADGE : (done
             ? '<span class="text-[10px] font-bold text-gray-500 bg-gray-200 px-2 py-0.5 rounded-full"><i class="fa-solid fa-check mr-1"></i>Tamamlandı</span>'
-            : '';
+            : '');
         const typeBadge = item.detailed ? (item.type === 'yazı'
             ? '<span class="bg-gray-500 text-white text-[9px] font-black uppercase px-1.5 py-0.5 rounded shadow-sm shrink-0">YAZI</span>'
             : '<span class="bg-red-500 text-white text-[9px] font-black uppercase px-1.5 py-0.5 rounded shadow-sm shrink-0">CANLI</span>') : '';
@@ -245,7 +246,7 @@
             : '<div class="bg-blue-50/70 border border-blue-100 rounded-xl p-2.5 text-center"><span class="text-[10px] text-blue-600 uppercase font-bold tracking-wide block mb-0.5">' + (item.kind === 'sts' ? 'Yığışma Saatı' : 'Növbə saatı') + '</span>' +
                 '<span class="text-base font-black text-blue-900">' + C.esc(item.gather || 'Göstərilməyib') + '</span>' +
                 (item.gatherNote ? ' <span class="text-[10px] font-black text-blue-700 bg-blue-100 rounded px-1 align-middle">' + C.esc(item.gatherNote) + '</span>' : '') + '</div>';
-        return '<div data-card="' + item.id + '" class="card-tap cursor-pointer bg-white rounded-2xl p-4 border transition relative ' + (done ? 'opacity-60 bg-gray-50 border-gray-200' : (today ? 'card-today' : (opts.next ? 'border-blue-200 shadow-md ring-1 ring-blue-100' : 'border-gray-100 shadow-sm'))) + '">' +
+        return '<div data-card="' + item.id + '" class="card-tap cursor-pointer bg-white rounded-2xl p-4 border transition relative ' + (item.cancelled ? 'is-cancelled' : done ? 'opacity-60 bg-gray-50 border-gray-200' : (today ? 'card-today' : (opts.next ? 'border-blue-200 shadow-md ring-1 ring-blue-100' : 'border-gray-100 shadow-sm'))) + '">' +
             '<div class="flex justify-between items-start mb-2 gap-2">' +
                 '<div class="flex items-center flex-wrap gap-1.5 min-w-0">' +
                     '<span class="text-xs font-bold text-gray-500 whitespace-nowrap"><i class="fa-regular fa-calendar mr-1"></i>' + C.esc(C.fmtDate(item.date)) + ', ' + C.esc(C.weekday(item.date)) + '</span>' +
@@ -258,7 +259,7 @@
             (item.flash ? '<p class="text-[11px] text-gray-500 mb-1"><i class="fa-solid fa-bolt mr-1 text-amber-500"></i>Matç öncəsi/sonrası: <span class="font-semibold text-gray-700">' + C.esc(item.flash) + '</span></p>' : '') +
             (showWx ? '<div class="weather text-xs text-sky-700 bg-sky-50 px-2.5 py-2 rounded-xl my-2 border border-sky-100 font-medium" data-wx="' + item.id + '">' + weatherHTML(item) + '</div>' : '') +
             '<div class="mt-3 pt-2 border-t border-gray-100">' + timeBoxes + '</div>' +
-            (done ? '' : dayBannerHTML(item)) +
+            (done || item.cancelled ? '' : dayBannerHTML(item)) +
             (!item.detailed && !done ? '<p class="text-[10px] text-indigo-500 text-center mt-2"><i class="fa-solid fa-hand-pointer mr-1"></i>Toxunun — yer, saat və digər məlumatları əlavə edin</p>' : '') +
         '</div>';
     }
@@ -342,7 +343,7 @@
         return C.pad(a.getDate()) + ' ' + MON_GEN[a.getMonth()] + (y ? ' ' + a.getFullYear() : '') + ' – ' + C.pad(b.getDate()) + ' ' + MON_GEN[b.getMonth()] + ' ' + b.getFullYear();
     }
     function renderWeek(mine) {
-        const days = new Set(mine.map(s => s.date));
+        const days = new Set(mine.filter(s => !s.cancelled).map(s => s.date));
         const today = C.todayISO();
         const end = addDays(weekStart, 6);
         const thisWeek = C.isoDate(weekStart) === C.isoDate(mondayOf(new Date()));
@@ -424,7 +425,8 @@
                 '<p class="text-xs text-gray-400 mt-1">"Qrafik yüklə" ilə Excel faylını seçin və ya "Qrafik yarat" ilə çəkilişi özünüz daxil edin.</p>' +
                 '</div>';
         } else {
-            let html = active.map((s, i) => cardHTML(s, { next: i === 0 })).join('');
+            const nextId = (active.find(s => !s.cancelled) || {}).id;
+            let html = active.map(s => cardHTML(s, { next: s.id === nextId })).join('');
             if (done.length) {
                 html += '<div class="flex items-center gap-2 pt-2"><div class="h-px bg-gray-200 flex-1"></div><span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Tamamlananlar (' + done.length + ')</span><div class="h-px bg-gray-200 flex-1"></div></div>';
                 html += done.map(s => cardHTML(s, {})).join('');
@@ -476,9 +478,9 @@
                     const badge = op && !s.venue
                         ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 bg-indigo-100 text-indigo-800"><i class="fa-solid ' + (OP_ICON[s.kind] || 'fa-video') + ' mr-1"></i>' + C.esc(s.kind === 'outside' ? 'Kənar' : s.opLabel) + '</span>'
                         : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ' + (trip ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-100 text-gray-700') + '">' + (trip ? '<i class="fa-solid fa-bus mr-1"></i>' : '') + C.esc(city) + '</span>';
-                    return '<div class="flex items-center justify-between gap-2 ' + (done ? 'opacity-50' : '') + '">' +
-                        '<p class="text-gray-600 min-w-0 truncate"><i class="fa-regular fa-calendar mr-1 text-gray-400"></i>' + C.esc(C.fmtDate(s.date)) + (time ? ' · ' + C.esc(time) : '') + ' — <span class="font-semibold text-gray-800">' + C.esc(s.match) + '</span></p>' +
-                        badge +
+                    return '<div class="flex items-center justify-between gap-2 ' + (done || s.cancelled ? 'opacity-50' : '') + '">' +
+                        '<p class="text-gray-600 min-w-0 truncate"><i class="fa-regular fa-calendar mr-1 text-gray-400"></i>' + C.esc(C.fmtDate(s.date)) + (time ? ' · ' + C.esc(time) : '') + ' — <span class="font-semibold text-gray-800' + (s.cancelled ? ' line-through' : '') + '">' + C.esc(s.match) + '</span></p>' +
+                        (s.cancelled ? CANCEL_BADGE : badge) +
                     '</div>';
                 }).join('') + '</div>' +
             '</div>';
@@ -488,7 +490,9 @@
     // ---------- Statistika ----------
     function allMine() {
         const seen = new Set();
-        return state.archive.concat(myShoots()).filter(s => {
+        const op = team() === 'operator';
+        return state.archive.filter(s => (s.source === 'operator') === op).concat(myShoots()).filter(s => {
+            if (s.cancelled) return false;
             const k = s.date + '|' + C.norm(s.match);
             if (seen.has(k)) return false;
             seen.add(k); return true;
@@ -507,12 +511,40 @@
         m[C.monthKey(C.todayISO())] = m[C.monthKey(C.todayISO())] || 0;
         return m;
     }
-    function fillMonths() {
-        const sel = $('stats-month');
-        const counts = monthCounts();
-        const keys = Object.keys(counts).sort().reverse();
-        const cur = sel.value && counts[sel.value] != null ? sel.value : C.monthKey(C.todayISO());
-        sel.innerHTML = keys.map(k => '<option value="' + k + '"' + (k === cur ? ' selected' : '') + '>' + C.monthLabel(k) + ' (' + counts[k] + ')</option>').join('');
+    // ---------- Statistika dövrü: hər işçinin öz il başlanğıcı (ilk giriş tarixi) ----------
+    let statsRange = '1y';
+    function addMonthsD(d, n) { const x = new Date(d.getFullYear(), d.getMonth() + n, 1); x.setDate(Math.min(d.getDate(), new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate())); return x; }
+    function sinceDay() { const d = new Date(state.profile.since || Date.now()); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+    /** Cari şəxsi il: başlanğıc tarixinin son ildönümündən bir il */
+    function statsCycle() {
+        const s0 = sinceDay(), today = C.parseISO(C.todayISO());
+        let k = today.getFullYear() - s0.getFullYear();
+        let start = addMonthsD(s0, 12 * k);
+        if (start > today) start = addMonthsD(s0, 12 * (k - 1));
+        if (start < s0) start = s0;
+        const next = addMonthsD(start, 12);
+        return { start, end: addDays(next, -1), next };
+    }
+    function statsWindow() {
+        const cyc = statsCycle();
+        if (statsRange === '1y') return { from: cyc.start, to: cyc.end, cyc };
+        let from = addMonthsD(C.parseISO(C.todayISO()), statsRange === '3m' ? -3 : -6);
+        if (from < cyc.start) from = cyc.start;
+        return { from, to: cyc.end, cyc };
+    }
+    function statsItems() {
+        const w = statsWindow(), a = C.isoDate(w.from), b = C.isoDate(w.to);
+        return allMine().filter(s => s.date >= a && s.date <= b);
+    }
+    function renderStatsRange() {
+        document.querySelectorAll('#stats-range [data-range]').forEach(b => {
+            const on = b.dataset.range === statsRange;
+            b.classList.toggle('bg-white', on); b.classList.toggle('shadow-sm', on); b.classList.toggle('text-blue-600', on);
+            b.setAttribute('aria-pressed', on);
+        });
+        const w = statsWindow();
+        $('stats-window').innerHTML = '<i class="fa-regular fa-calendar mr-1"></i>' + C.fmtDMY(C.isoDate(w.from)) + ' – ' + C.fmtDMY(C.isoDate(w.to)) +
+            ' · <span class="text-gray-400">il ' + C.fmtDMY(C.isoDate(w.cyc.next)) + ' tarixində yenilənir</span>';
     }
 
     /** Dairəvi (donut) qrafik: seqmentlər arasında 2px boşluq, mərkəzdə cəm; seqmentə toxunanda mərkəzdə onun dəyəri */
@@ -556,22 +588,23 @@
             '<span class="ml-auto font-bold text-gray-900 tabular-nums">' + p.value + '</span>' +
             '<span class="text-gray-400 tabular-nums w-8 text-right">' + (total ? Math.round(p.value / total * 100) : 0) + '%</span></div>').join('');
     }
-    function monthBars() {
-        const counts = monthCounts(), sel = $('stats-month').value, pal = palette();
-        const keys = Object.keys(counts).sort().reverse().slice(0, 12);
+    function monthBars(items) {
+        const pal = palette(), counts = {};
+        const w = statsWindow();
+        for (let d = new Date(w.from.getFullYear(), w.from.getMonth(), 1); d <= w.to; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) counts[C.monthKey(C.isoDate(d))] = 0;
+        items.forEach(s => { const k = C.monthKey(s.date); if (k in counts) counts[k]++; });
+        const keys = Object.keys(counts).sort().reverse().filter(k => counts[k] || k <= C.monthKey(C.todayISO()));
         const max = Math.max(1, ...keys.map(k => counts[k]));
-        $('month-bars').innerHTML = keys.map(k => {
-            const on = k === sel;
-            return '<button data-month="' + k + '" class="w-full flex items-center gap-2 text-left rounded-lg px-1.5 py-1 ' + (on ? 'bg-blue-50' : '') + '" aria-pressed="' + on + '" title="' + C.monthLabel(k) + ': ' + counts[k] + ' çəkiliş">' +
-                '<span class="w-24 shrink-0 text-[11px] ' + (on ? 'font-bold text-gray-900' : 'text-gray-600') + '">' + C.monthLabel(k) + '</span>' +
-                '<span class="flex-1 h-2.5 rounded-full bg-gray-100 overflow-hidden"><span class="block h-full rounded-full" style="width:' + (counts[k] / max * 100) + '%;background:' + pal.bar + ';opacity:' + (on ? 1 : .45) + '"></span></span>' +
-                '<span class="w-6 text-right text-[11px] font-bold text-gray-900 tabular-nums">' + counts[k] + '</span></button>';
-        }).join('');
+        $('month-bars').innerHTML = keys.map(k =>
+            '<div class="w-full flex items-center gap-2 rounded-lg px-1.5 py-1" title="' + C.monthLabel(k) + ': ' + counts[k] + ' çəkiliş">' +
+                '<span class="w-24 shrink-0 text-[11px] text-gray-600">' + C.monthLabel(k) + '</span>' +
+                '<span class="flex-1 h-2.5 rounded-full bg-gray-100 overflow-hidden"><span class="block h-full rounded-full" style="width:' + (counts[k] / max * 100) + '%;background:' + pal.bar + '"></span></span>' +
+                '<span class="w-6 text-right text-[11px] font-bold text-gray-900 tabular-nums">' + counts[k] + '</span></div>').join('');
     }
     function updateStats() {
-        const key = $('stats-month').value;
+        renderStatsRange();
         const pal = palette();
-        const items = allMine().filter(s => C.monthKey(s.date) === key);
+        const items = statsItems();
         const bc = items.filter(s => s.source !== 'operator');
         const ops = items.filter(s => s.source === 'operator');
         const trips = bc.filter(s => C.isTrip(s.venue));
@@ -596,13 +629,13 @@
         } else opEl.classList.add('hidden');
         donut($('donut-place'), place, 'çəkiliş'); legend($('legend-place'), place);
         donut($('donut-type'), type, 'yayım'); legend($('legend-type'), type);
-        monthBars();
+        monthBars(items);
         $('stat-list').innerHTML = items.length ? items.sort((a, b) => sortKey(a) - sortKey(b)).map(s =>
             '<div class="flex justify-between text-[11px] text-gray-600 px-1 gap-2"><span class="truncate">' +
                 (status(s) === 'completed' ? '<i class="fa-solid fa-check text-emerald-600 mr-1"></i>' : '<i class="fa-regular fa-clock text-gray-400 mr-1"></i>') +
                 C.esc(C.fmtDate(s.date)) + ' — ' + C.esc(s.match) + '</span>' +
                 '<span class="shrink-0 ' + (s.source === 'operator' && !s.venue ? 'text-indigo-600' : (C.isTrip(s.venue) ? 'text-emerald-700' : 'text-gray-400')) + '">' + C.esc(s.source === 'operator' && !s.venue ? s.opLabel : C.detectCity(s.venue).name) + '</span></div>'
-        ).join('') : '<p class="text-[11px] text-gray-400 px-1">Bu ayda çəkiliş yoxdur.</p>';
+        ).join('') : '<p class="text-[11px] text-gray-400 px-1">Bu dövrdə çəkiliş yoxdur.</p>';
     }
 
     // ---------- Əllə əlavə / Redaktə ----------
@@ -795,8 +828,9 @@
     }
 
     async function clearAll() {
-        const ok = await confirmBox('Həftəlik cədvəli silmək istədiyinizə əminsiniz?', { title: 'Cədvəli təmizlə', icon: 'fa-broom', yes: 'Bəli', no: 'Xeyr' });
+        const ok = await confirmBox('Həftəlik cədvəli silmək istədiyinizə əminsiniz? Statistikanız qalacaq.', { title: 'Cədvəli təmizlə', icon: 'fa-broom', yes: 'Bəli', no: 'Xeyr' });
         if (!ok) return;
+        archiveMine(state.shoots); // statistika itməsin
         state.shoots = [];
         state.people = {};
         state.history = [];
@@ -861,6 +895,7 @@
         syncCloudSchedules();
         startCloudSync();
         initPush(true);
+        ensureSince();
         toast('Xoş gəldiniz, ' + (obTeam === 'operator' ? name : name.split(' ').slice(-1)[0]) + '! İndi qrafiki yükləyin.', 3500);
     }
 
@@ -1050,6 +1085,7 @@
         cloudWatching = true;
         watchUid = C.cloud.status().uid;
         cloudStop = C.cloud.watchSchedules((list, fromCache) => {
+            if (admDoc && !$('adm-shoots-modal').classList.contains('hidden') && admEditIdx < 0) { const nd = list.find(d => d.id === admDoc.id); if (nd && nd.uploadedAt && nd.uploadedAt !== admDoc.uploadedAt) { try { admRes = JSON.parse(nd.data); admDoc = nd; renderAdmShoots(); } catch (e) { /* */ } } }
             // İnternet yoxdursa boş/natamam siyahı gəlir — onunla heç nəyi silmə, mövcud cədvəl qalsın
             if (fromCache && cloudDocs) { list.forEach(d => { if (!cloudDocs.some(x => x.id === d.id)) cloudDocs.push(d); }); }
             else { cloudDocs = list; cloudConfirmed = !fromCache; }
@@ -1064,16 +1100,31 @@
         startCloudSync();
     }
     /** Buluddakı yeni/yenilənmiş qrafikləri mövcud idxal məntiqi ilə (versiya, tarixçə) tətbiq edir */
+    /** Statistika üçün yığcam surət (arxivdə saxlanılır) */
+    function slimShoot(x) {
+        const o = {};
+        ['id', 'date', 'match', 'venue', 'type', 'source', 'kind', 'opLabel', 'start', 'gather', 'cloudId', 'sport', 'detailed'].forEach(k => { if (x[k] != null && x[k] !== '') o[k] = x[k]; });
+        return o;
+    }
+    /** Mənim çəkilişlərimi arxivə köçürür: siyahıdan gizlənir, statistikada qalır */
+    function archiveMine(items) {
+        const add = items.filter(x => !x.cancelled && isMine(x)).map(slimShoot);
+        if (!add.length) return;
+        const key = x => x.date + '|' + C.norm(x.match || x.opLabel || '');
+        const have = new Set(state.archive.map(key));
+        add.forEach(x => { if (!have.has(key(x))) { state.archive.push(x); have.add(key(x)); } });
+    }
     function syncCloudSchedules() {
         if (!cloudDocs || !state.profile.name) return;
         const applied = state.meta.cloud = state.meta.cloud || {};
         const want = team() === 'operator' ? 'operator' : 'main';
-        let added = 0, removed = 0;
-        // Admin buluddan silibsə, həmin qrafikdən gələn çəkilişlər də silinir — yalnız serverdən təsdiqlənmiş siyahı ilə
+        let added = 0, removed = 0, archived = 0, changeText = '';
+        // Admin buluddan silibsə, həmin qrafikdən gələn çəkilişlər də silinir (arxivdən də) — yalnız serverdən təsdiqlənmiş siyahı ilə
         if (cloudConfirmed) Object.keys(applied).forEach(id => {
             if (cloudDocs.some(d => d.id === id)) return;
             const n = state.shoots.length;
             state.shoots = state.shoots.filter(s => s.cloudId !== id);
+            state.archive = state.archive.filter(s => s.cloudId !== id);
             removed += n - state.shoots.length;
             delete applied[id];
         });
@@ -1085,15 +1136,28 @@
                 if (!res || !Array.isArray(res.shoots) || !res.shoots.length) return;
                 res.people = res.people || {};
                 res.shoots.forEach(s => { s.cloudId = d.id; });
-                applyNewSchedule(res, d.fileName || 'Bulud qrafiki');
+                if (d.archived) {
+                    // Admin "hamıda təmizlə" etdi: siyahıdan çıxır, statistikada qalır (yeni istifadəçidə də)
+                    const cur = state.shoots.filter(s => s.cloudId === d.id);
+                    archiveMine(cur.length ? cur : res.shoots);
+                    state.shoots = state.shoots.filter(s => s.cloudId !== d.id);
+                    state.meta.cloud = applied; applied[d.id] = d.uploadedAt;
+                    archived++;
+                    return;
+                }
+                const r = applyNewSchedule(res, (d.fileName || 'Bulud qrafiki') + (d.change ? ' (düzəliş)' : ''));
+                // Tarixi dəyişən çəkilişin köhnə surəti dövrdən kənarda qala bilər — həmin qrafikin köhnə versiyalarını təmizlə
+                state.shoots = state.shoots.filter(s => s.cloudId !== d.id || s.version === r.version);
                 state.meta.cloud = applied;
                 applied[d.id] = d.uploadedAt;
                 added++;
+                // Admin dəyişikliyi: mətni yalnız həmin çəkilişin heyətindəkilərə göstər
+                if (d.change && d.change.text && (d.change.crew || []).some(n => want === 'operator' ? C.opSameName(n, opName()) : C.nameMatch(n, state.profile.name))) changeText = d.change.text;
             });
-        if (!added && !removed) return;
+        if (!added && !removed && !archived) return;
         save();
         refresh();
-        toast(added ? '☁️ Qrafik buluddan yeniləndi' : '☁️ Admin qrafiki buluddan sildi', 3500);
+        toast(changeText || (added ? '☁️ Qrafik buluddan yeniləndi' : archived ? '🧹 Admin cədvəli təmizlədi' : '☁️ Admin qrafiki buluddan sildi'), changeText ? 6000 : 3500);
     }
 
     // ---------- Admin ----------
@@ -1155,15 +1219,133 @@
         el.innerHTML = cloudDocs.slice().sort((a, b) => String(b.period && b.period[0]).localeCompare(String(a.period && a.period[0]))).map(d => {
             const per = Array.isArray(d.period) ? C.fmtDMY(d.period[0]) + ' – ' + C.fmtDMY(d.period[1]) : '';
             const when = d.uploadedAt ? new Date(d.uploadedAt).toLocaleString('az-AZ', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : 'göndərilir…';
-            return '<div class="border border-gray-100 bg-gray-50 rounded-xl p-2.5 text-[11px]">' +
+            return '<div class="border border-gray-100 bg-gray-50 rounded-xl p-2.5 text-[11px]' + (d.archived ? ' opacity-60' : '') + '">' +
                 '<div class="flex justify-between items-center gap-2"><span class="font-bold text-gray-900">' + (TYPE_LABEL[d.type] || '?') + ' · ' + per + '</span><span class="text-gray-400">' + when + '</span></div>' +
-                '<p class="text-gray-600 break-all">' + C.esc(d.fileName || '') + ' · ' + (d.total || 0) + ' çəkiliş</p>' +
+                '<p class="text-gray-600 break-all">' + C.esc(d.fileName || '') + ' · ' + (d.total || 0) + ' çəkiliş' + (d.archived ? ' · <strong class="text-amber-700">Arxivdə</strong>' : '') + '</p>' +
                 '<div class="flex gap-2 mt-1.5">' +
-                    '<button data-adm-upd="' + C.esc(d.id) + '" class="flex-1 py-1.5 rounded-lg bg-white border border-gray-200 text-blue-600 font-semibold"><i class="fa-solid fa-rotate mr-1"></i>Yenilə</button>' +
+                    (d.archived ? '' : '<button data-adm-open="' + C.esc(d.id) + '" class="flex-1 py-1.5 rounded-lg bg-white border border-gray-200 text-gray-800 font-semibold"><i class="fa-solid fa-list-check mr-1"></i>Çəkilişlər</button>' +
+                    '<button data-adm-upd="' + C.esc(d.id) + '" class="flex-1 py-1.5 rounded-lg bg-white border border-gray-200 text-blue-600 font-semibold"><i class="fa-solid fa-rotate mr-1"></i>Yenilə</button>') +
                     '<button data-adm-del="' + C.esc(d.id) + '" class="flex-1 py-1.5 rounded-lg bg-white border border-red-100 text-red-600 font-semibold"><i class="fa-solid fa-trash-can mr-1"></i>Sil</button>' +
                 '</div></div>';
         }).join('');
     }
+
+    // ---------- Admin: qrafikin çəkilişlərini redaktə / ləğv etmək ----------
+    let admDoc = null, admRes = null, admEditIdx = -1;
+    function shootLabel(x) { return C.fmtDate(x.date) + ', ' + (x.match || x.opLabel || 'Çəkiliş'); }
+    function admShootMsg(kind, html) {
+        const r = $('adm-shoot-msg');
+        const cls = { ok: 'bg-emerald-50 text-emerald-800 border border-emerald-100', err: 'bg-red-50 text-red-700 border border-red-100', info: 'bg-blue-50 text-blue-800 border border-blue-100' };
+        r.className = 'rounded-xl p-3 leading-relaxed ' + (cls[kind] || cls.info);
+        r.innerHTML = html; r.classList.toggle('hidden', !html);
+    }
+    function openAdmShoots(id) {
+        const d = (cloudDocs || []).find(x => x.id === id);
+        if (!d) return;
+        let res = null;
+        try { res = JSON.parse(d.data); } catch (e) { /* */ }
+        if (!res || !Array.isArray(res.shoots)) { admMsg('err', 'Qrafik oxunmadı.'); return; }
+        admDoc = d; admRes = res; admEditIdx = -1;
+        $('adm-shoots-title').innerHTML = '<i class="fa-solid fa-list-check text-blue-600 mr-1"></i>' + C.esc((TYPE_LABEL[d.type] || '') + ' · ' + C.fmtDMY(d.period[0]) + ' – ' + C.fmtDMY(d.period[1]));
+        $('adm-edit').classList.add('hidden');
+        admShootMsg('info', '');
+        renderAdmShoots();
+        openModal('adm-shoots-modal');
+    }
+    function renderAdmShoots() {
+        const list = admRes.shoots.map((x, i) => ({ x, i })).sort((a, b) => sortKey(a.x) - sortKey(b.x));
+        $('adm-shoots').innerHTML = list.map(({ x, i }) => {
+            const time = [x.gather ? 'yığışma ' + x.gather : '', x.start ? 'başlama ' + x.start : ''].filter(Boolean).join(' · ');
+            return '<div class="border rounded-xl p-2.5 ' + (x.cancelled ? 'border-red-200 bg-red-50/50' : 'border-gray-100 bg-gray-50') + '">' +
+                '<div class="flex justify-between gap-2"><p class="font-bold text-gray-900 min-w-0' + (x.cancelled ? ' line-through' : '') + '">' + C.esc(shootLabel(x)) + '</p>' + (x.cancelled ? CANCEL_BADGE : '') + '</div>' +
+                '<p class="text-gray-600">' + C.esc([time, x.venue].filter(Boolean).join(' · ') || '—') + '</p>' +
+                '<p class="text-gray-400 truncate"><i class="fa-solid fa-users mr-1"></i>' + C.esc((x.crew || []).join(', ') || '—') + '</p>' +
+                '<div class="flex gap-2 mt-1.5 font-semibold">' +
+                    (x.cancelled ? '' : '<button data-sh-edit="' + i + '" class="flex-1 py-1.5 rounded-lg bg-white border border-gray-200 text-blue-600"><i class="fa-solid fa-pen-to-square mr-1"></i>Redaktə et</button>') +
+                    '<button data-sh-cancel="' + i + '" class="flex-1 py-1.5 rounded-lg bg-white border ' + (x.cancelled ? 'border-emerald-200 text-emerald-700"><i class="fa-solid fa-rotate-left mr-1"></i>Bərpa et' : 'border-red-100 text-red-600"><i class="fa-solid fa-ban mr-1"></i>Ləğv et') + '</button>' +
+                '</div></div>';
+        }).join('');
+    }
+    function admStartEdit(i) {
+        const x = admRes.shoots[i];
+        admEditIdx = i;
+        $('adm-edit-title').textContent = shootLabel(x);
+        $('adm-e-date').value = x.date || '';
+        $('adm-e-gather').value = x.gather || '';
+        $('adm-e-start').value = x.start || '';
+        $('adm-e-venue').value = x.venue || '';
+        $('adm-e-match').value = x.match || '';
+        $('adm-edit').classList.remove('hidden');
+        $('adm-edit').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    /** Qrafiki buluda yazır; change: işçilərə gedən bildiriş mətni və heyət */
+    async function admPublishChange(text, crew) {
+        const shoots = admRes.shoots;
+        const dates = shoots.map(x => x.date).sort();
+        const data = JSON.stringify(Object.assign({}, admRes, { shoots }));
+        await C.cloud.publishSchedule(admDoc.id, {
+            type: admDoc.type, period: [dates[0], dates[dates.length - 1]], fileName: admDoc.fileName || '',
+            total: shoots.length, data, change: { text, crew: (crew || []).slice(0, 200) }
+        });
+        return notifyNow();
+    }
+    async function admSaveEdit(e) {
+        e.preventDefault();
+        const x = admRes.shoots[admEditIdx];
+        if (!x) return;
+        const nv = { date: $('adm-e-date').value, gather: $('adm-e-gather').value, start: $('adm-e-start').value, venue: $('adm-e-venue').value.trim(), match: $('adm-e-match').value.trim() };
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(nv.date)) { admShootMsg('err', 'Tarixi seçin.'); return; }
+        const labels = { date: 'tarix', gather: 'yığışma', start: 'başlama', venue: 'yer', match: 'ad' };
+        const show = (k, v) => k === 'date' ? C.fmtDate(v) : (v || '—');
+        const parts = Object.keys(labels).filter(k => (x[k] || '') !== nv[k]).map(k => labels[k] + ' ' + show(k, x[k] || '') + ' → ' + show(k, nv[k]));
+        if (!parts.length) { admShootMsg('info', 'Heç nə dəyişməyib.'); return; }
+        const text = '🔄 ' + shootLabel(x) + ': ' + parts.join('; ');
+        const ok = await confirmBox(text + '. Dəyişiklik hamıda yenilənəcək, heyətə bildiriş gedəcək.', { title: 'Dəyişikliyi saxla', icon: 'fa-pen-to-square', yes: 'Bəli', no: 'Xeyr' });
+        if (!ok) return;
+        const backup = Object.assign({}, x);
+        Object.keys(nv).forEach(k => { x[k] = nv[k]; });
+        await admCommit(text, x.crew, () => Object.assign(x, backup));
+    }
+    async function admToggleCancel(i) {
+        const x = admRes.shoots[i];
+        if (!x) return;
+        const cancel = !x.cancelled;
+        const text = (cancel ? '❌ ' : '✅ ') + shootLabel(x) + (cancel ? ' ləğv edildi' : ' bərpa edildi');
+        const ok = await confirmBox(text + '? Hamıda yenilənəcək, heyətə bildiriş gedəcək.', { title: cancel ? 'Çəkilişi ləğv et' : 'Çəkilişi bərpa et', icon: cancel ? 'fa-ban' : 'fa-rotate-left', yes: 'Bəli', no: 'Xeyr' });
+        if (!ok) return;
+        if (cancel) x.cancelled = true; else delete x.cancelled;
+        await admCommit(text, x.crew, () => { if (cancel) delete x.cancelled; else x.cancelled = true; });
+    }
+    async function admCommit(text, crew, undo) {
+        admShootMsg('info', '<i class="fa-solid fa-spinner fa-spin mr-1"></i>Göndərilir…');
+        try {
+            const now = await admPublishChange(text, crew);
+            $('adm-edit').classList.add('hidden'); admEditIdx = -1;
+            renderAdmShoots();
+            admShootMsg('ok', '<i class="fa-solid fa-circle-check mr-1"></i>' + C.esc(text) + '<br>' + (now ? 'Bildiriş 1–2 dəqiqəyə heyətə gedəcək.' : 'Bildiriş planlı yoxlama ilə gedəcək (gecikə bilər).'));
+        } catch (x) {
+            undo();
+            renderAdmShoots();
+            admShootMsg('err', '<i class="fa-solid fa-triangle-exclamation mr-1"></i>' + C.esc(admErrText(x)));
+        }
+    }
+    /** Hamıda təmizlə: qrafiklər arxivə keçir — siyahılardan gizlənir, statistikada qalır */
+    async function adminArchiveAll() {
+        const docs = (cloudDocs || []).filter(d => !d.archived);
+        if (!docs.length) { admMsg('info', 'Təmizlənəcək qrafik yoxdur.'); return; }
+        const ok = await confirmBox(docs.length + ' qrafik bütün işçilərin siyahısından silinsin? Statistikaları qalacaq. Bildiriş göndərilmir.', { title: 'Hamıda cədvəli təmizlə', icon: 'fa-broom', yes: 'Bəli', no: 'Xeyr' });
+        if (!ok) return;
+        admMsg('info', '<i class="fa-solid fa-spinner fa-spin mr-1"></i>Təmizlənir…');
+        try {
+            for (const d of docs) {
+                await C.cloud.publishSchedule(d.id, { type: d.type, period: d.period, fileName: d.fileName || '', total: d.total || 1, data: d.data, archived: true });
+            }
+            admMsg('ok', '<i class="fa-solid fa-circle-check mr-1"></i>Təmizləndi: ' + docs.length + ' qrafik arxivə köçdü. İşçilərin statistikası qalır.');
+        } catch (x) {
+            admMsg('err', '<i class="fa-solid fa-triangle-exclamation mr-1"></i>' + C.esc(admErrText(x)));
+        }
+    }
+
     async function adminFile(file) {
         const target = admTarget;
         admTarget = null;
@@ -1273,11 +1455,37 @@
         openAdmin();
     }
 
+
+    // ---------- İl başlanğıcı (statistika üçün) ----------
+    function personKey(name) { return (C.norm(name) || 'x').replace(/\s+/g, '_').slice(0, 100); }
+    let sinceBusy = false;
+    async function ensureSince() {
+        if (!state.profile.name) return;
+        if (!state.profile.since) {
+            // Köhnə istifadəçi: ilk yükləmə tarixi (tarixçədən), yoxdursa bu gün
+            const h = (state.history || []).map(x => x.uploadedAt).filter(Boolean);
+            state.profile.since = Math.min(Date.now(), ...h);
+            save();
+        }
+        const key = personKey(state.profile.name);
+        if (state.profile.sinceKey === key || sinceBusy || !C.cloud || !C.cloud.getPerson) return;
+        sinceBusy = true;
+        try {
+            const p = await C.cloud.getPerson(key);
+            if (p && p.since) state.profile.since = p.since; // yenidən quraşdırıb: ilk tarix qalır
+            else await C.cloud.createPerson(key, state.profile.name, state.profile.since);
+            state.profile.sinceKey = key;
+            save();
+        } catch (e) { console.warn('since:', e && (e.code || e.message)); }
+        finally { sinceBusy = false; }
+    }
+
     // ---------- Push: admin cədvəli yeniləyəndə bildiriş (server göndərir) ----------
     function initPush(ask) {
         if (!C.push || !state.profile.name) return;
         C.push.init({
             team,
+            name: () => (team() === 'operator' ? opName() : state.profile.name) || '',
             ask,
             onOpen: () => { startCloudSync(); showWeekly(); },
             onForeground: () => { startCloudSync(); }
@@ -1286,7 +1494,7 @@
 
     // ---------- Bildirişlər ----------
     async function syncNotifications() {
-        const next = await C.notify.reschedule(myShoots(), state.notify.enabled);
+        const next = await C.notify.reschedule(myShoots().filter(s => !s.cancelled), state.notify.enabled);
         const el = $('notify-status');
         $('notify-toggle').checked = !!state.notify.enabled;
         if (!state.notify.enabled) { el.textContent = 'Söndürülüb'; el.className = 'text-[11px] text-amber-700/70 font-semibold mt-1.5'; return; }
@@ -1380,9 +1588,8 @@
             if (del) { deleteShoot(del.dataset.del); }
         });
 
-        $('open-stats').onclick = () => { fillMonths(); updateStats(); openModal('stats-modal'); };
-        $('stats-month').onchange = updateStats;
-        $('month-bars').addEventListener('click', e => { const b = e.target.closest('[data-month]'); if (b) { $('stats-month').value = b.dataset.month; updateStats(); } });
+        $('open-stats').onclick = () => { updateStats(); openModal('stats-modal'); };
+        $('stats-range').addEventListener('click', e => { const b = e.target.closest('[data-range]'); if (b) { statsRange = b.dataset.range; updateStats(); } });
 
         // Yüklə → fayl seçimi → təsdiq pəncərəsi
         $('open-upload').onclick = () => $('schedule-input').click();
@@ -1404,10 +1611,18 @@
         $('adm-upload').onclick = () => { admTarget = null; $('adm-file').click(); };
         $('adm-file').onchange = e => { const f = e.target.files[0]; e.target.value = ''; adminFile(f); };
         $('adm-list').addEventListener('click', e => {
+            const o = e.target.closest('[data-adm-open]'); if (o) { openAdmShoots(o.dataset.admOpen); return; }
             const u = e.target.closest('[data-adm-upd]'); if (u) { admTarget = u.dataset.admUpd; $('adm-file').click(); return; }
             const d = e.target.closest('[data-adm-del]'); if (d) adminDelete(d.dataset.admDel);
         });
         $('adm-logout').onclick = adminLogout;
+        $('adm-archive').onclick = adminArchiveAll;
+        $('adm-edit').onsubmit = admSaveEdit;
+        $('adm-e-cancel').onclick = () => { $('adm-edit').classList.add('hidden'); admEditIdx = -1; };
+        $('adm-shoots').addEventListener('click', e => {
+            const ed = e.target.closest('[data-sh-edit]'); if (ed) { admStartEdit(+ed.dataset.shEdit); return; }
+            const c = e.target.closest('[data-sh-cancel]'); if (c) admToggleCancel(+c.dataset.shCancel);
+        });
         $('adm-gh-save').onclick = saveGhToken;
         $('adm-gh-del').onclick = deleteGhToken;
         document.querySelectorAll('#ob-team [data-team]').forEach(b => b.addEventListener('click', () => { obTeam = b.dataset.team; setTeamButtons('#ob-team', obTeam); setOnboardLabels(obTeam); $('ob-team-err').classList.add('hidden'); }));
@@ -1443,6 +1658,7 @@
             state.profile.role = $('pf-role').value.trim();
             state.profile.opAlias = team() === 'operator' ? state.profile.name : '';
             save(); closeModal('profile-modal'); refresh();
+            ensureSince(); if (C.push) C.push.save();
             toast('Profil yeniləndi');
         };
         $('logout').onclick = async () => {
@@ -1501,13 +1717,14 @@
         // Firebase: arxa planda anonim giriş (tətbiqin işini bloklamır)
         if (C.cloud) {
             C.cloud.onStatus(renderCloudStatus);
-            C.cloud.onStatus(st => { if (st.state === 'online' && st.uid && (st.uid !== watchUid || !cloudWatching)) restartCloudSync(); });
+            C.cloud.onStatus(st => { if (st.state === 'online' && st.uid && (st.uid !== watchUid || !cloudWatching)) restartCloudSync(); if (st.state === 'online') ensureSince(); });
             C.cloud.init().then(startCloudSync).catch(e => console.warn('Firebase:', e && (e.code || e.message)));
             initPush(true);
             g.addEventListener('online', () => { if (C.cloud.status().state !== 'online') C.cloud.init().then(startCloudSync).catch(() => {}); else startCloudSync(); });
         }
         applyTheme();
         refresh();
+        ensureSince();
         // Tətbiqə qayıdanda (fon → ön plan) statusları və tarixləri yenidən hesabla
         document.addEventListener('visibilitychange', () => { if (!document.hidden) liveCheck(); });
         const CapApp = g.Capacitor && g.Capacitor.Plugins && g.Capacitor.Plugins.App;

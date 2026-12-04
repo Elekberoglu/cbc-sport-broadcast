@@ -145,3 +145,9 @@ details > summary::-webkit-details-marker { display: none; }
 .day-banner-today { background: linear-gradient(135deg, #10b981, #059669); color: #fff; box-shadow: 0 4px 12px rgba(16, 185, 129, .3); }
 .day-banner-future { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
 .dark .day-banner-future { background: linear-gradient(135deg, #1e2d4a, #142036); color: #38bdf8; border-color: rgba(56, 189, 248, .3); }
+
+/* ===== Ləğv edilmiş çəkiliş ===== */
+.cancel-badge { display: inline-flex; align-items: center; white-space: nowrap; font-size: 10px; font-weight: 900; letter-spacing: .04em; color: #fff; background: #dc2626; padding: 2px 8px; border-radius: 9999px; }
+.is-cancelled { border-color: #fecaca !important; background-color: #fef2f2 !important; }
+.is-cancelled h3 { text-decoration: line-through; opacity: .7; }
+.dark .is-cancelled { border-color: #7f1d1d !important; background-color: rgba(127, 29, 29, .18) !important; }
