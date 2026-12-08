@@ -4,14 +4,12 @@
   ],
   "rate": "+0%",
   "segments": {
-    "s1": "Si Bi Si Sport Brodkast. Yayım heyətimizin iş qrafiki, indi bir tətbiqdə.",
-    "s2": "Əvvəllər qrafik Vatsapa şəkil kimi gəlirdi. Hər kəs öz adını axtarır, saatı və yeri soruşurdu.",
-    "s3": "İndi admin həftəlik qrafiki bir dəfə yükləyir. Tətbiq hər işçiyə yalnız öz çəkilişlərini göstərir: həftəlik təqvimdə iş günləri qırmızı işarələnir, kartlarda isə bugün, sabah, neçə gün qaldığı yazılır.",
-    "s4": "Hər kartda yığışma və başlama saatı, çəkiliş yeri, hava proqnozu və ezamiyyət görünür.",
-    "s5": "Qrafik yenilənən kimi hamıya bildiriş gəlir. Yığışmaya bir saat qalmış isə tətbiq özü xatırladır.",
-    "s6": "Saat dəyişsə və ya çəkiliş ləğv olunsa, admin bunu tətbiqdə düzəldir. Bildiriş yalnız həmin çəkilişin heyətinə gedir.",
-    "s7": "Statistika bölməsində üç aylıq, altı aylıq və illik çəkiliş sayını və ezamiyyət günlərini görürsən.",
-    "s8": "Bütün komanda bölməsində isə kimin harada işlədiyi bir baxışda görünür.",
-    "s9": "Tətbiq Android və Ayfonda işləyir. Yükləmə linki qrupdadır."
+    "k1": "Si Bi Si Sport Brodkast. Yayım heyətinin iş qrafiki, bir tətbiqdə.",
+    "k2": "Admin qrafiki bir dəfə yükləyir, hər kəs yalnız öz çəkilişlərini görür.",
+    "k3": "Saat, yer, hava proqnozu və ezamiyyət, hamısı bir kartda.",
+    "k4": "Saat dəyişsə və ya çəkiliş ləğv olunsa, bildiriş dərhal gəlir.",
+    "k5": "Si Bi Si Sportun canlı yayımı da elə tətbiqin içindədir.",
+    "k6": "Statistikada üç aylıq, altı aylıq və illik nəticən.",
+    "k7": "Android və Ayfonda. Yükləmə linki qrupdadır."
   }
 }
