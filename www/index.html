@@ -50,6 +50,11 @@
                 </div>
 
                 <div class="flex items-center gap-1.5 shrink-0">
+                    <button id="open-live" class="relative p-2.5 bg-red-50 text-red-600 rounded-xl active:bg-red-100 transition flex items-center gap-1 text-xs font-bold" aria-label="CBC Sport canlı yayım">
+                        <i class="fa-solid fa-tv text-sm"></i>
+                        <span class="hidden min-[400px]:inline">CANLI</span>
+                        <span class="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+                    </button>
                     <button id="open-stats" class="p-2.5 bg-blue-50 text-blue-600 rounded-xl active:bg-blue-100 transition flex items-center gap-1 text-xs font-semibold" aria-label="Statistika">
                         <i class="fa-solid fa-chart-pie text-sm"></i>
                         <span class="hidden sm:inline">Statistika</span>
@@ -146,7 +151,7 @@
         <!-- FOOTER -->
         <footer class="pt-6 pb-2 text-center border-t border-gray-200">
             <p class="text-[11px] text-gray-500 font-medium">Bu tətbiq Hüseynov Tamerlan tərəfindən hazırlanmışdır</p>
-            <p class="text-[10px] text-gray-400 mt-0.5">CBC Sport Broadcast · v2.5.1</p>
+            <p class="text-[10px] text-gray-400 mt-0.5">CBC Sport Broadcast · v2.6.0</p>
         </footer>
     </main>
 
@@ -540,6 +545,22 @@
                 </div>
             </form>
             <div id="adm-shoots" class="space-y-1.5"></div>
+        </div>
+    </div>
+
+    <!-- CANLI YAYIM: cbcsport.az/live tətbiqin içində (ünvan sətri yoxdur) -->
+    <div id="live-modal" class="fixed inset-0 z-[80] hidden flex-col bg-black" role="dialog" aria-label="CBC Sport canlı yayım">
+        <div class="flex items-center justify-between px-3 py-2 bg-gray-900 text-white safe-top">
+            <div class="flex items-center gap-2 font-bold text-sm">
+                <img src="icons/icon-192.png" alt="" class="w-6 h-6 rounded-md">
+                CBC Sport
+                <span class="text-[10px] font-black bg-red-600 rounded px-1.5 py-0.5 tracking-wider">CANLI</span>
+            </div>
+            <button type="button" id="live-close" class="w-10 h-10 flex items-center justify-center text-white/80 active:text-white" aria-label="Bağla"><i class="fa-solid fa-xmark text-xl"></i></button>
+        </div>
+        <div class="relative flex-1 bg-black">
+            <div id="live-loading" class="absolute inset-0 flex flex-col items-center justify-center gap-3 text-white/70 text-sm"><i class="fa-solid fa-spinner fa-spin text-2xl"></i>Yüklənir…</div>
+            <iframe id="live-frame" title="CBC Sport canlı" class="absolute inset-0 w-full h-full border-0 bg-white" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
         </div>
     </div>
 

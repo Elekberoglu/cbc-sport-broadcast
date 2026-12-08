@@ -1,5 +1,8 @@
 # Dəyişikliklər
 
+## 2.6.0 — 08.12.2026 — CBC Sport canlı
+- Başlıqda qırmızı **CANLI** (📺) düyməsi: rəsmi `cbcsport.az/live` səhifəsi tətbiqin içində, tam ekran, ünvan sətri olmadan açılır. Bağlananda yayım dayanır; Android-də "geri" düyməsi də bağlayır. Dar ekranda yalnız ikon görünür.
+
 ## 2.5.1 — 04.12.2026
 - Admin redaktə forması: saat 24 saat formatında (AM/PM yox) və tətbiqin öz saat təkəri ilə, tarix GG/AA/İİİİ və tətbiqin təqvimi ilə; qaranlıq rejimdə oxunaqlı.
 

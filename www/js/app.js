@@ -1497,6 +1497,25 @@
         });
     }
 
+
+    // ---------- CBC Sport canlı yayım (rəsmi səhifə tətbiqin içində, ünvan sətri göstərilmir) ----------
+    const LIVE_URL = 'https://cbcsport.az/live/';
+    function openLive() {
+        if (navigator.onLine === false) { toast('İnternet bağlantısı yoxdur'); return; }
+        const m = $('live-modal'), f = $('live-frame');
+        $('live-loading').classList.remove('hidden');
+        f.onload = () => $('live-loading').classList.add('hidden');
+        f.src = LIVE_URL;
+        m.classList.remove('hidden'); m.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeLive() {
+        const m = $('live-modal');
+        $('live-frame').src = 'about:blank'; // yayımı dayandır
+        m.classList.add('hidden'); m.classList.remove('flex');
+        document.body.style.overflow = '';
+    }
+
     // ---------- Bildirişlər ----------
     async function syncNotifications() {
         const next = await C.notify.reschedule(myShoots().filter(s => !s.cancelled), state.notify.enabled);
@@ -1609,6 +1628,9 @@
         $('add-shoot').onclick = () => openEdit(null);
         $('clear-all').onclick = clearAll;
         $('onboard-form').onsubmit = submitOnboarding;
+        $('open-live').onclick = openLive;
+        $('live-close').onclick = closeLive;
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('live-modal').classList.contains('hidden')) closeLive(); });
         bindWeek();
         $('ob-admin').onclick = openAdmin;
         $('pf-admin').onclick = () => { closeModal('profile-modal'); openAdmin(); };
@@ -1710,6 +1732,7 @@
         const App = g.Capacitor && g.Capacitor.Plugins && g.Capacitor.Plugins.App;
         if (App && App.addListener) {
             App.addListener('backButton', () => {
+                if (!$('live-modal').classList.contains('hidden')) { closeLive(); return; }
                 if (C.timePicker.isOpen()) { C.timePicker.close(); return; }
                 if (C.datePicker.isOpen()) { C.datePicker.close(); return; }
                 const open = Array.from(document.querySelectorAll('.modal')).reverse().find(m => !m.classList.contains('hidden'));
