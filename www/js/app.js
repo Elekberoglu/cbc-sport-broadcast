@@ -20,7 +20,7 @@
             archive: [],
             history: [],
             meta: { version: 0, uploadedAt: null, fileName: null, image: null },
-            notify: { enabled: false },
+            notify: { enabled: false, off: false }, // off: istifadəçi əllə söndürüb
             theme: 'system'
         };
     }
@@ -896,6 +896,8 @@
         startCloudSync();
         initPush(true);
         ensureSince();
+        autoEnableNotify();
+        setTimeout(autoEnableNotify, 4000); // bildiriş icazəsi pəncərəsi cavablananda
         toast('Xoş gəldiniz, ' + (obTeam === 'operator' ? name : name.split(' ').slice(-1)[0]) + '! İndi qrafiki yükləyin.', 3500);
     }
 
@@ -1529,18 +1531,28 @@
     async function toggleNotify(e) {
         const want = e.target.checked;
         if (want) {
-            const ok = await C.notify.requestPermission();
-            if (!ok) { e.target.checked = false; toast('Bildiriş icazəsi verilmədi. Telefon ayarlarından icazə verin.', 4000); return; }
-            state.notify.enabled = true;
+            // Seçim icazə pəncərəsi açılmazdan ƏVVƏL yadda saxlanır (telefon tətbiqi arxa planda bağlasa da itməsin)
+            state.notify.enabled = true; state.notify.off = false;
             save();
+            const ok = await C.notify.requestPermission();
+            if (!ok) { state.notify.enabled = false; save(); e.target.checked = false; toast('Bildiriş icazəsi verilmədi. Telefon ayarlarından icazə verin.', 4000); return; }
             await syncNotifications();
             initPush(true);
             toast('Bildirişlər aktivdir');
         } else {
-            state.notify.enabled = false;
+            state.notify.enabled = false; state.notify.off = true; // yalnız əllə söndürmə
             save();
             await syncNotifications();
         }
+    }
+    /** Xatırlatma yalnız əllə söndürülür: icazə varsa və istifadəçi söndürməyibsə, özü açılır
+        (yenidən quraşdırma, çıxış/giriş, admin → adi giriş keçidlərindən sonra da) */
+    async function autoEnableNotify() {
+        if (!state.profile.name || state.notify.enabled || state.notify.off) return;
+        if (!(await C.notify.hasPermission())) return;
+        state.notify.enabled = true;
+        save();
+        await syncNotifications();
     }
 
     // ---------- Görünüş rejimi ----------
@@ -1702,9 +1714,10 @@
             const ok = await confirmBox('Çıxış etmək istəyirsiniz? Profiliniz və cədvəliniz bu telefondan silinəcək.', { title: 'Çıxış', icon: 'fa-right-from-bracket', yes: 'Bəli', no: 'Xeyr' });
             if (!ok) return;
             if (C.push) C.push.unregister(); // bu cihaz artıq cədvəl bildirişi almasın
-            const theme = state.theme;
+            const theme = state.theme, notifyPref = state.notify;
             state = defaultState();
             state.theme = theme;
+            state.notify = notifyPref; // xatırlatma ayarı çıxışla sönmür
             save();
             Object.keys(weatherCache).forEach(k => delete weatherCache[k]);
             closeModal('profile-modal');
@@ -1764,9 +1777,10 @@
         refresh();
         ensureSince();
         // Tətbiqə qayıdanda (fon → ön plan) statusları və tarixləri yenidən hesabla
-        document.addEventListener('visibilitychange', () => { if (!document.hidden) liveCheck(); });
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) { liveCheck(); autoEnableNotify(); } });
         const CapApp = g.Capacitor && g.Capacitor.Plugins && g.Capacitor.Plugins.App;
-        if (CapApp && CapApp.addListener) CapApp.addListener('resume', () => liveCheck());
+        if (CapApp && CapApp.addListener) CapApp.addListener('resume', () => { liveCheck(); autoEnableNotify(); });
+        autoEnableNotify();
         if (!state.profile.name) showOnboarding();
         else if (/[?&]view=week\b/.test(location.search)) showWeekly(); // veb bildirişinə toxunanda
         const SS = g.Capacitor && g.Capacitor.Plugins && g.Capacitor.Plugins.SplashScreen;

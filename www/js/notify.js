@@ -33,6 +33,13 @@
         return (await Notification.requestPermission()) === 'granted';
     }
 
+    /** İcazə soruşmadan yoxlayır: bildiriş icazəsi artıq verilibmi */
+    async function hasPermission() {
+        const LN = plugin();
+        if (LN) { try { const st = await LN.checkPermissions(); return st.display === 'granted'; } catch (e) { return false; } }
+        return 'Notification' in g && Notification.permission === 'granted';
+    }
+
     /** Siyahıdakı çəkilişlər üçün bildirişləri yenidən planlaşdırır. Növbəti bildirişin vaxtını qaytarır. */
     async function reschedule(shoots, enabled) {
         const now = Date.now();
@@ -102,5 +109,5 @@
         }
     }
 
-    g.CBC = Object.assign(g.CBC || {}, { notify: { isNative, requestPermission, reschedule, sendTest } });
+    g.CBC = Object.assign(g.CBC || {}, { notify: { isNative, requestPermission, hasPermission, reschedule, sendTest } });
 })(window);

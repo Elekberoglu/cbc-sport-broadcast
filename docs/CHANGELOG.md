@@ -1,5 +1,10 @@
 # Dəyişikliklər
 
+## 2.6.1 — 24.12.2026 — Xatırlatma yalnız əllə sönür
+- **Ağıllı xatırlatma** artıq profildən "Çıxış" edəndə (məs. admindən adi girişə keçəndə) sönmür.
+- Bildiriş icazəsi verilibsə və istifadəçi xatırlatmanı əllə söndürməyibsə, xatırlatma özü açılır — tətbiqi silib yenidən quraşdırandan sonra da.
+- Açarı açanda seçim icazə pəncərəsindən əvvəl yadda saxlanır (telefon tətbiqi arxa planda bağlasa da itmir).
+
 ## 2.6.0 — 08.12.2026 — CBC Sport canlı
 - Başlıqda qırmızı **CANLI** (📺) düyməsi: rəsmi `cbcsport.az/live` səhifəsi tətbiqin içində, tam ekran, ünvan sətri olmadan açılır. Bağlananda yayım dayanır; Android-də "geri" düyməsi də bağlayır. Dar ekranda yalnız ikon görünür.
 
